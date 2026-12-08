@@ -1,30 +1,33 @@
 import type { CaseStudy } from './types.ts'
 
 /*
- * Scaffolded from the Nikole-Rajgor and Nikole_privv repos and the planning
- * session. Unpublished until the admin v3 redesign ships. Every 'TODO' is
- * hidden on the page until it is filled in; media entries are added once the
- * assets exist in portfolio-assets/nikole-rajgor/ (run `npm run work:assets`).
+ * Public-site redesign and working content management, with the ongoing
+ * admin redesign identified separately. Every 'TODO' is hidden on the page.
+ * Media is built from portfolio-assets/nikole-rajgor/ with `npm run work:assets`.
  */
 export const nikoleRajgor: CaseStudy = {
   slug: 'nikole-rajgor',
-  published: false,
+  published: true,
   title: 'Nikole Rajgor',
   summary:
-    'A portfolio for a journalist applying to grad school: designed in Figma, built on a database she can update herself, with a private admin app I redesigned as I learned how she works.',
+    'Redesigning a journalist’s portfolio for grad-school applications and her ongoing work: an editorial identity shaped in Figma, a React site, and a private admin app that gives her control over her content.',
+  cover: {
+    type: 'image',
+    src: 'cover.webp',
+    alt: 'Nikole Rajgor’s finished Journalism page, with a cream serif masthead, charcoal background, search field and an article preview.',
+  },
   snapshot: {
     role: 'Designer and developer. I designed the site in Figma and built both the public site and the admin app.',
     team: 'Me, with Nikole Rajgor as the client',
-    timeline: 'Jan 2026 launch · Oct 2026 content-management phases · Nov 2026 admin redesign',
+    timeline: 'Jan 2026 public-site launch · Oct 2026 content management · Admin redesign ongoing',
     tools: ['Figma', 'React', 'Tailwind CSS', 'Supabase', 'Netlify'],
     platforms: ['Web', 'Mobile web', 'Private admin app'],
     metrics: [
       { value: '4', label: 'public pages' },
-      { value: '3', label: 'admin versions' },
     ],
   },
   problem:
-    'Nikole is a journalist, and a coworker of mine at CUNY. She was applying to grad school and needed to look as professional as possible, with her clips, creative work and resume in one place.\n\nShe didn’t want a generic Squarespace site. She wanted a designer who could give her full creative control over the look and build something that could grow and be maintained, instead of a template that looks like everyone else’s.',
+    'Nikole is a journalist and a coworker of mine at CUNY. She already had a Wix portfolio with her reporting, production work and highlights. As she applied to grad school, the brief was to give that work a new presentation, bringing her clips, creative projects and resume together.\n\nShe shared a Pinterest board that mixed editorial layouts, expressive typography and personal portfolios. She wanted a site that felt familiar to her journalism audience while still feeling fresh and modern, with a say in the design and the ability to keep her work current without depending on a developer.',
   users: [
     {
       name: 'Nikole, the editor',
@@ -39,9 +42,9 @@ export const nikoleRajgor: CaseStudy = {
   ],
   decisions: [
     {
-      title: 'Explore widely, then narrow to what she wanted',
+      title: 'Translate her references into an editorial identity',
       why:
-        'Because she was paying for a designer rather than a template, I didn’t start with one answer. We went through very different designs before narrowing toward what she wanted, which is also what made the Figma rounds quick: we were already on the same page creatively.\n\nIn the files that survive, the look moves from a stark white page with a bold sans-serif name, to a warm cream page with a serif masthead, to a full bio beside a photo with a dark section below.',
+        'Nikole’s Pinterest board included magazine-like compositions, oversized type, serif and script pairings, and cream backgrounds alongside bolder colors and collage layouts. Those references gave us a range to explore in Figma, and we used her feedback to narrow the typography, color and layout.\n\nThe designs move from a stark white page with a bold sans-serif name, to a warm cream page with a serif masthead, to a full bio beside a photo with a dark section below. The final site carries through the expressive typography and cream backgrounds, with a serif nameplate and script section headings. Simple article lists and project grids give her work a clear structure within that visual direction.',
       media: {
         type: 'image',
         src: 'v2-about-band.webp',
@@ -52,45 +55,57 @@ export const nikoleRajgor: CaseStudy = {
     {
       title: 'Make the name a newspaper masthead',
       why:
-        'The journalism page opens like a front page: NIKOLE RAJGOR in wide-tracked Playfair Display serif, with JOURNALIST beneath it, on a dark charcoal background with cream text. It reads as a nameplate, which tells a visitor what she does before they read a word.\n\nThe serif arrived in the second Figma direction, replacing the bold sans-serif of the first.',
+        'The journalism page opens with NIKOLE RAJGOR in a widely spaced Playfair Display serif, with JOURNALIST beneath it. That nameplate connects the visual identity to her profession, while the charcoal background and cream text carry the editorial direction into the article list.\n\nThe serif arrived in the second Figma direction, replacing the bold sans-serif of the first. Pairing it with a script Publications heading gives the page the expressive typography she was drawn to in her references.',
       media: {
         type: 'image',
-        src: 'v1-about-hero.webp',
-        alt: 'Figma frame of the first About direction: white background, a bold sans-serif NIKOLE RAJGOR, a gray image placeholder and the nav About, Journalism, Resume.',
+        src: 'final-journalism.webp',
+        alt: 'Finished Journalism page: a cream serif nameplate and script Publications heading above a searchable article list on charcoal.',
       },
-      caption: 'The first direction, before the serif masthead.',
+      caption: 'The shipped Journalism page puts the masthead and editorial typography in context.',
     },
     {
       title: 'Give journalism and creative work separate homes',
       why:
-        'Creative wasn’t in the first Figma direction, which had only About, Journalism and Resume. It became its own nav item in the second, and the third direction put a Highlights section on the About page with a Journalist / Creative toggle. In the build, Highlights made it onto the About page, and Creative kept its own page.',
+        'Her portfolio needs to represent both reporting and creative production. Journalism uses article rows with headlines, excerpts and dates; Creative uses image-led tiles with a title and her role. Separate pages let each kind of work use a format suited to its content, while the shared navigation keeps both easy to find.\n\nCreative wasn’t in the first Figma direction, which had only About, Journalism and Resume. It became its own nav item in the second. The later About direction introduced Highlights to bring selected work onto her introduction page, and Creative kept its own page in the build.',
       media: {
         type: 'image',
-        src: 'v3-about-bio-highlights.webp',
-        alt: 'Figma frame of the third About direction: a serif masthead, a headshot beside a five-paragraph bio, and below it a dark Highlights section with a Journalist and Creative toggle over a list of article cards.',
+        src: 'final-creative.webp',
+        alt: 'Finished Creative page: a two-column grid of image-led projects, each labeled with its title and Nikole’s role.',
       },
-      caption: 'The third direction: bio beside a photo, then dark Highlights. The headshot is a placeholder; she has since changed it.',
+      caption: 'Creative work has its own page and shows her contribution to each project.',
     },
     {
       title: 'Keep the design open while building',
       why:
-        'She changed her mind as the build went on, so I made small redesigns along the way instead of treating Figma as final. The dark charcoal look of the shipped journalism page is closer to the finished site than any one Figma frame. The contact form in the designs was cut.',
+        'I continued refining the design with Nikole’s feedback during development, using the Figma directions as a starting point. The shipped journalism page brings the serif masthead together with a dark charcoal background and cream text. The contact form explored in the designs was left out of the final site.',
     },
     {
       title: 'Keep her content in a database, not in the code',
       why:
-        'Articles, creative pieces, her headshot, bio and resume all live in Supabase, so she can change any of them without a developer or a redeploy. The public site only reads that content.',
+        'The portfolio needs to keep up with her work after launch. I stored articles, creative pieces, her headshot, bio and resume in Supabase and built a separate private admin app to manage them. Nikole can add, remove and update her content without asking me to edit the code or redeploy the public site.\n\nKeeping content editing separate from the public presentation lets her maintain the portfolio while preserving the layouts we designed. The working admin already supports that independence; its interface redesign is ongoing.',
     },
     {
       title: 'Admin v1 to v2: from plain forms to a reporter’s memo journal',
       why: 'TODO',
     },
     {
-      title: 'Admin v3',
-      why: 'TODO',
+      title: 'Ongoing: refine the editing experience',
+      why:
+        'The current redesign explores a Copy Desk direction: a cream workspace, serif headings and a burgundy accent. An article-editing screen groups the headline, description, publication date, link, outlet, image and category in one form, with a clear Save Changes action.\n\nThis is a local mock with fictional content, not a capture of the admin Nikole currently uses. It has not been tested with her, so I’m treating it as a design direction to evaluate rather than a demonstrated usability improvement.',
+      media: {
+        type: 'image',
+        src: 'admin-redesign-mock.webp',
+        alt: 'In-progress admin mock with fictional content: an Edit Article form beside navigation for Home, Articles, Creatives and Site Content, with a burgundy Save Changes button.',
+      },
+      caption: 'In-progress local mock with fictional content and a placeholder account. This redesign has not been user-tested or shipped.',
     },
   ],
   process: [
+    {
+      label: 'Before: Nikole’s existing Wix portfolio',
+      src: 'before-wix.webp',
+      alt: 'Previous Wix portfolio homepage with Home, About Me, Work, Resume, Contact and Blog navigation, a Nikole (with a K) introduction, and Recent & Highlights below.',
+    },
     {
       label: 'First direction: white and sans-serif',
       src: 'v1-about-hero.webp',
@@ -102,19 +117,14 @@ export const nikoleRajgor: CaseStudy = {
       alt: 'Figma frame of the second About direction: cream background, a serif NIKOLE RAJGOR masthead and a circular headshot over a brown band.',
     },
     {
-      label: 'Third direction: bio and a Highlights section',
+      label: 'Third direction: bio and Highlights, with the earlier headshot',
       src: 'v3-about-bio-highlights.webp',
       alt: 'Figma frame of the third About direction: a headshot beside a full bio, then a dark Highlights section with article cards.',
-    },
-    {
-      label: 'Journalism page, still in the first direction',
-      src: 'journalism.webp',
-      alt: 'Figma frame of the Journalism page: white background, a gray image placeholder, a search bar and four article cards with mock text.',
     },
   ],
   finalDesign: {
     text:
-      'The shipped site keeps the serif masthead and the cream and charcoal pairing. The journalism page is a dark, searchable list of her articles, each with its outlet, headline, excerpt, date and a thumbnail. Creative is a two-column grid of her video and production work with her role on each piece, and the nav (About, Journalism, Creative, Resume) stays the same on every page, down to a phone.',
+      'The shipped site keeps the serif masthead and the cream and charcoal pairing. Journalism is a dark, searchable article list with headlines, excerpts, dates, thumbnails and outlet labels where provided. Creative is a two-column grid of her video and production work with her role on each piece. About, Journalism, Creative and Resume remain accessible in the navigation on desktop and mobile.',
     media: [
       {
         type: 'image',
@@ -129,12 +139,17 @@ export const nikoleRajgor: CaseStudy = {
       {
         type: 'image',
         src: 'final-about-mobile.webp',
-        alt: 'The live About page on a phone: the masthead wrapped onto two lines, the nav, and a full-width portrait above the start of her bio.',
+        alt: 'The live About page on a phone: the masthead wrapped onto two lines, navigation links, and a large portrait below.',
       },
     ],
   },
-  links: [{ label: 'Visit nikolerajgor.netlify.app', href: 'https://nikolerajgor.netlify.app/' }],
+  links: [
+    { label: 'Visit the finished site', href: 'https://nikolerajgor.netlify.app/' },
+    { label: 'View the previous Wix site', href: 'https://nikolerajgor1.wixsite.com/nikolewithak' },
+    { label: 'View Nikole’s inspiration board', href: 'https://www.pinterest.com/nikolerxse/portfolio-website-design/' },
+  ],
   outcome:
-    'Nikole was admitted to grad school and uses the site to promote her work.',
-  reflection: 'TODO',
+    'Nikole has a live portfolio that brings her journalism, creative work and resume together. Through the private admin app, she can add, remove and update her articles and creative projects, and change her bio, headshot and resume without asking me to edit the code.\n\nShe was admitted to grad school and uses the site to promote her work. The existing admin gives her control over the content today; its redesign is still in progress.',
+  reflection:
+    'This was my first project with a personal client, and it taught me how closely consulting, freelance development and product design connect. I had to translate someone else’s references and goals into a site that represented her work and made sense for her audience. The Pinterest references gave us something concrete to discuss, and her feedback helped shape the design from Figma through development.\n\nThe project also expanded how I think about delivery. Alongside the public portfolio, I needed to consider how Nikole would keep it current herself. Giving her control over the content became an important part of the product, and the ongoing admin redesign is a chance to improve that editing experience.\n\nFor my next client project, I would make the scope, feedback checkpoints and handoff expectations clearer at the start. I would also bring content-management tasks into the early design conversations, so the experience of maintaining the site gets attention alongside the experience of visiting it.',
 }
