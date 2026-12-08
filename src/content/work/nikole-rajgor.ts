@@ -14,7 +14,7 @@ export const nikoleRajgor: CaseStudy = {
   cover: {
     type: 'image',
     src: 'cover.webp',
-    alt: 'Nikole Rajgor’s finished Journalism page, with a cream serif masthead, charcoal background, search field and an article preview.',
+    alt: 'Nikole Rajgor’s finished About page, with a black serif masthead on cream, navigation links, and her portrait beside her biography.',
   },
   snapshot: {
     role: 'Designer and developer. I designed the site in Figma and built both the public site and the admin app.',
