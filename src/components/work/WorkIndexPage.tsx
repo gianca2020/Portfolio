@@ -101,7 +101,7 @@ export function WorkIndexPage() {
         )}
 
         {(pieces.length > 0 || moreDesignCaseStudies.length > 0) && (
-          <section className="work-section work-section--wide" id="more-design" aria-labelledby="gallery-title">
+          <section className="work-section work-section--wide" aria-labelledby="gallery-title">
             <h2 id="gallery-title" className="work-section__title">
               More design work
             </h2>

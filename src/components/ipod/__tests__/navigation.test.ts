@@ -119,7 +119,7 @@ describe('Design Work menu', () => {
   })
 
   it('offers More Design Work only when the gallery has pieces', () => {
-    expect(rows(buildDesignWorkMenu(featuredCaseStudies, true))?.at(-1)).toEqual(['More Design Work', '/work#more-design'])
+    expect(rows(buildDesignWorkMenu(featuredCaseStudies, true))?.at(-1)).toEqual(['More Design Work', '/work'])
     expect(rows(buildDesignWorkMenu(featuredCaseStudies, false))?.map(([label]) => label)).not.toContain('More Design Work')
   })
 

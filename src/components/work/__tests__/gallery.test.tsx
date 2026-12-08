@@ -32,7 +32,7 @@ describe('gallery', () => {
   })
 
   it('links Little Photo Club only under More design work and keeps it off the main iPod list', () => {
-    const [featured, more] = html.split('id="more-design"')
+    const [featured, more] = html.split('aria-labelledby="gallery-title"')
     const link = 'href="/work/little-photo-club"'
     expect(featured).not.toContain(link)
     expect(more).toContain(link)
@@ -43,6 +43,6 @@ describe('gallery', () => {
   it('lists More Design Work on the iPod now that the gallery has pieces', () => {
     const designWork = menuTree.children.find((n) => n.id === 'design-work')
     const last = designWork?.kind === 'menu' ? designWork.children.at(-1) : undefined
-    expect(last).toMatchObject({ label: 'More Design Work', action: { type: 'navigate', to: '/work#more-design' } })
+    expect(last).toMatchObject({ label: 'More Design Work', action: { type: 'navigate', to: '/work' } })
   })
 })

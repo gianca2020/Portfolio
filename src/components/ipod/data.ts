@@ -72,7 +72,7 @@ export function buildDesignWorkMenu(studies: CaseStudy[], withGallery: boolean):
               kind: 'action',
               id: 'design-work/more',
               label: 'More Design Work',
-              action: { type: 'navigate', to: '/work#more-design' },
+              action: { type: 'navigate', to: '/work' },
               preview: { type: 'info', icon: 'website', title: 'More Design Work', detail: 'Interactive, print & social design' },
             } satisfies IPodNode,
           ]
